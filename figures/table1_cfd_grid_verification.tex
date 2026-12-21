@@ -1,0 +1,53 @@
+\documentclass[10pt,border=14pt,varwidth=26in]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{caption}
+
+\definecolor{hlrow}{gray}{0.92}
+
+\captionsetup[table]{
+  labelfont=bf,
+  textfont=normalfont,
+  labelsep=period,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.30}
+
+\begin{document}
+\begin{threeparttable}
+\caption*{Table 1. Three-dimensional inviscid Euler grid-refinement and residual verification at $M_\infty = 5.0$, $H = 25\ \mathrm{km}$, $\alpha = 0^\circ$ (ANSYS Fluent 2024 R1, half-body symmetry mesh, $q_\infty = 44\,611.4\ \mathrm{Pa}$).}
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+Configuration & Grid & Cells & Iter. & $C_L$ & $C_D$ & $(L/D)_{\mathrm{inv}}$ & $\delta C_L$ (\%) & $R_{\max}$ & Target $\le 10^{-6}$ & $|\dot{m}_{\mathrm{net}}|/\dot{m}_{\mathrm{in}}$ (\%) & $\mathrm{AR}_{\max}$ \\
+\midrule
+\textit{Power-law ($n = 0.50$) analytical theory} & -- & -- & -- & $0.030877$ & $0.001942$ & $15.9004$ & -- & -- & -- & -- & -- \\
+Power-law ($n = 0.50$) & Coarse & $29,540$ & $836$ & $0.030778$ & $0.001936$ & $15.9013$ & -- & $9.87\times 10^{-7}$ & Yes & $1.30\times 10^{-10}$ & $6.10\times 10^{3}$ \\
+\rowcolor{hlrow} & Medium & $67,688$ & $673$ & $0.030794$ & $0.001937$ & $15.9000$ & $+0.052$ & $9.79\times 10^{-7}$ & Yes & -- & -- \\
+ & Fine & $158,413$ & $1,237$ & $0.030872$ & $0.001942$ & $15.9003$ & $+0.253$ & $9.88\times 10^{-7}$ & Yes & $2.17\times 10^{-8}$ & $6.50\times 10^{4}$ \\
+ & \texttt{r4} & $258,448$ & $3,200$ & $0.030909$ & $0.001944$ & $15.9004$ & $+0.120$ & $3.12\times 10^{-5}$ & $10^{-4}$ only & $2.52\times 10^{-10}$ & $1.80\times 10^{4}$ \\
+\midrule
+\textit{Cone-derived ($d/R_s = 0.62$) analytical theory} & -- & -- & -- & $0.038818$ & $0.003109$ & $12.4839$ & -- & -- & -- & -- & -- \\
+Cone-derived ($d/R_s = 0.62$) & Coarse & $32,196$ & $234$ & $0.039128$ & $0.003151$ & $12.4166$ & -- & $9.57\times 10^{-7}$ & Yes & -- & -- \\
+\rowcolor{hlrow} & Medium & $74,726$ & $243$ & $0.039108$ & $0.003145$ & $12.4334$ & $-0.053$ & $9.76\times 10^{-7}$ & Yes & -- & -- \\
+ & Fine & $178,956$ & $1,900$ & $0.039280$ & $0.003146$ & $12.4872$ & $+0.440$ & $7.51\times 10^{-1}$ & No & $3.66\times 10^{-5}$ & $5.41\times 10^{6}$ \\
+ & \texttt{r4} & $317,579$ & $700$ & $0.039115$ & $0.003133$ & $12.4837$ & $-0.422$ & $3.29\times 10^{-1}$ & No & $2.16\times 10^{-5}$ & $3.55\times 10^{7}$ \\
+ & \texttt{uniform-}$\phi^{\mathrm{a}}$ & $305,870$ & $700$ & $0.039936$ & $0.003173$ & $12.5868$ & -- & $9.53\times 10^{-2}$ & No & $1.05\times 10^{-4}$ & $1.69\times 10^{7}$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item $\delta C_L = 100\,(C_{L,2} - C_{L,1}) / |C_{L,2}|$ denotes the signed change across consecutive levels in the systematic sequence (\texttt{Coarse} $\to$ \texttt{Medium} $\to$ \texttt{Fine} $\to$ \texttt{r4}). Highlighted rows denote the finest grid level where both designs simultaneously satisfy all five scaled residuals $\le 10^{-6}$.
+\item $^{\mathrm{a}}$Diagnostic cone-derived mesh redistributing azimuthal stations uniformly ($\phi^{1.0}$ instead of wingtip-clustered $\phi^{1.5}$); minimum triangle area increases $48\times$ and $R_{\max}$ drops $3.4\times$ relative to \texttt{r4}, but minimum orthogonal quality remains $0.00$ along the zero-thickness 3D leading edge.
+\end{tablenotes}
+\end{threeparttable}
+\end{document}

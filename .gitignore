@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+figures/_latex_build/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.DS_Store
+/figures/*.pdf
