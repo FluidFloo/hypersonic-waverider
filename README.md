@@ -7,11 +7,18 @@ We compare the two designs at 25 km altitude and zero angle of attack. The [anal
 | Power-Law Wedge Waverider ($n = 0.50$) | Cone-Derived Waverider ($d/R _ s = 0.62$) |
 | :---: | :---: |
 | ![Power-law wedge waverider surface mesh](figures/mesh_powerlaw.png) | ![Cone-derived waverider surface mesh](figures/mesh_conederived.png) |
-| ![Power-law waverider Mach 5 transient startup static pressure](figures/anim1_powerlaw_m5_transient.gif) | ![Cone-derived waverider Mach 5 transient startup static pressure](figures/anim2_conederived_m5_transient.gif) |
+
+**Cone-Derived Waverider**
+
+https://github.com/user-attachments/assets/0ed5fc77-a4b0-4c46-83bf-7d70d1041d5e
+
+**Power-Law Waverider**
+
+https://github.com/user-attachments/assets/46835aa2-409c-4622-ae7b-81ef701bf013
 
 **Surface meshes (top).** The triangles get smaller near the nose and sharp leading edges to resolve the local geometry. The images show both halves of each vehicle. The Euler calculations use a symmetry plane at $z = 0$ and an unstructured tetrahedral mesh over half the domain.
 
-**Fluent animations (bottom).** The first 26 ms of startup show how pressure builds on the lower surface as the flow develops. The color scale gives static pressure in Pa. The lines trace particle paths near the wall. The steady force coefficients below come from separate calculations.
+**Flow visualizations.** The videos above show slow-motion volumetric visualizations of the cone-derived and power-law waveriders (16 seconds, 60 fps).
 
 **Grid selection.** At Mach 5, we tested four grid levels for each design (`Coarse`, `Medium`, `Fine` and `r4`). The finest grid on which both designs met the $10^{-6}$ residual target was `Medium`. We used it for the Mach sweep, with 67,688 cells for the wedge and 74,726 for the cone-derived vehicle. On finer cone-derived grids, thin tetrahedra along the sharp leading edge limited convergence. The [mesh diagnostics](docs/verification_report.md#32-grid-refinement-and-leading-edge-sliver-diagnostics) detail the effect of these cells.
 
